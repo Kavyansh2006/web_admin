@@ -1,0 +1,113 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+}
+
+/* --- Layout --- */
+.main-content {
+  /* On desktop, we have a margin to account for the sidebar */
+  margin-left: 260px;
+  padding: 40px;
+  transition: margin-left 0.3s ease-in-out;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background-color: #23272d;
+  color: white;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  transform: translateX(0);
+  transition: transform 0.3s ease-in-out;
+  z-index: 1000;
+}
+
+.mobile-header {
+  display: none; /* Hidden on desktop */
+}
+
+.sidebar-close-button {
+  display: none; /* Hidden on desktop */
+}
+
+/* --- Responsive Breakpoint (for tablets and phones) --- */
+@media (max-width: 768px) {
+  .main-content {
+    /* On mobile, content takes full width, with padding for the new mobile header */
+    margin-left: 0;
+    padding: 20px;
+    padding-top: 80px; /* 60px header + 20px padding */
+  }
+
+  .sidebar {
+    /* On mobile, sidebar is off-screen by default */
+    transform: translateX(-100%);
+  }
+
+  .sidebar.is-open {
+    /* On mobile, when .is-open is added, it slides in */
+    transform: translateX(0);
+  }
+
+  .mobile-header {
+    /* The mobile header is a fixed bar at the top */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #23272d;
+    color: white;
+    padding: 0 20px;
+    z-index: 999;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+
+  .mobile-menu-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .mobile-header-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .sidebar-close-button {
+    /* Show the 'X' close button inside the sidebar on mobile */
+    display: block;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    font-weight: 300;
+    cursor: pointer;
+  }
+
+  /* Simple card adjustments for mobile */
+  .card {
+    margin-bottom: 20px;
+  }
+
+  /* Make alert button full-width on mobile */
+  .alert-button {
+    width: 100%;
+    margin-top: 10px;
+    box-sizing: border-box; /* Ensure padding doesn't break width */
+  }
+}
